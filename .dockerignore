@@ -1,0 +1,13 @@
+.git
+.venv
+.runtime
+.env
+.env.*
+__pycache__
+**/__pycache__
+demo
+docs/previews
+tests/test_v1.py
+*.xlsx
+*.zip
+attachments

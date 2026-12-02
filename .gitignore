@@ -1,0 +1,17 @@
+.runtime/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+
+# Private user artifacts; never publish financial samples or snapshots.
+demo/
+docs/previews/
+docs/需求文档.md
+docs/V1使用与接入.md
+tests/test_v1.py
+*.xlsx
+*.zip
+attachments/
