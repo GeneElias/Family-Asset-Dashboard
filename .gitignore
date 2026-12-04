@@ -15,3 +15,4 @@ tests/test_v1.py
 *.xlsx
 *.zip
 attachments/
+.mac-migration/
