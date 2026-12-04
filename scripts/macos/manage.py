@@ -133,6 +133,10 @@ def status():
     print('服务状态：'+('正常' if ok else '未运行'))
     print(f'Mac 本机：http://127.0.0.1:{port()}')
     try:
+        hostname=subprocess.check_output(['/usr/sbin/scutil','--get','LocalHostName'],text=True).strip()
+        if re.fullmatch(r'[A-Za-z0-9-]+',hostname):print(f'推荐收藏（同一 Wi-Fi，需网络支持 mDNS）：http://{hostname}.local:{port()}')
+    except (OSError,subprocess.CalledProcessError):pass
+    try:
         route=subprocess.check_output(['/sbin/route','-n','get','default'],text=True)
         interface=re.search(r'interface:\s*(\S+)',route).group(1)
         address=subprocess.check_output(['/usr/sbin/ipconfig','getifaddr',interface],text=True).strip()

@@ -1,5 +1,5 @@
 """Apply a narrow verified application patch, preserving .env and .runtime data."""
-import argparse,hashlib,importlib.util,json,os,shutil,sys,tempfile
+import argparse,hashlib,importlib.util,json,os,plistlib,shutil,sys,tempfile
 from pathlib import Path
 ALLOWED=('app/deepseek.py','app/main.py')
 
@@ -16,6 +16,9 @@ def apply(target,payload,manifest):
     verify(payload,manifest)
     if not (target/'scripts/macos/manage.py').is_file() or not (target/'app/main.py').is_file():raise RuntimeError('请选择原来的栖家安装目录，不是本修复包目录。')
     spec=importlib.util.spec_from_file_location('family_mac_service',target/'scripts/macos/manage.py');service=importlib.util.module_from_spec(spec);spec.loader.exec_module(service)
+    if hasattr(service,'agent_path') and service.agent_path().exists():
+        registered=plistlib.loads(service.agent_path().read_bytes()).get('WorkingDirectory')
+        if registered and Path(registered).resolve()!=target:raise RuntimeError('后台已迁移到其他目录，请选择当前安装目录，不要更新旧备份。')
     folder=target/'.runtime/update-backups';folder.mkdir(parents=True,exist_ok=True,mode=0o700)
     backup=Path(tempfile.mkdtemp(prefix='deepseek-',dir=folder));existing=[]
     for name in ALLOWED:

@@ -6,9 +6,9 @@ mac_root=$(cd "$(dirname "$0")/../.." && pwd)
 # LaunchAgents cannot reliably read macOS privacy-protected Downloads/Desktop/Documents.
 case "$mac_root/" in
   "$HOME/Downloads/"*|"$HOME/Desktop/"*|"$HOME/Documents/"*)
-    mac_dest="$HOME/Applications/FamilyAssetDashboard"
+    mac_dest="$HOME/Program/FamilyAssetDashboard"
     if [ -e "$mac_dest" ]; then echo "已有安装：$mac_dest。为保护数据，本次未覆盖；请打开该目录中的安装脚本。"; exit 1; fi
-    mkdir -p "$HOME/Applications"
+    mkdir -p "$HOME/Program"
     ditto "$mac_root" "$mac_dest"
     exec /bin/bash "$mac_dest/scripts/macos/setup.sh"
     ;;
