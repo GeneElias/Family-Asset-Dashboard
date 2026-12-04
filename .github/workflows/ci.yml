@@ -20,3 +20,5 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_deepseek.py' -v
       - run: python -m unittest discover -s tests -p 'test_patch.py' -v
       - run: python -m unittest discover -s tests -p 'test_mac_migration.py' -v
+      - run: python -m unittest discover -s tests -p 'test_accounts.py' -v
+      - run: python -m unittest discover -s tests -p 'test_account_flow.py' -v

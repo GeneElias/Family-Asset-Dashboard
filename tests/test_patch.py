@@ -25,4 +25,12 @@ class PatchTests(unittest.TestCase):
    target,payload,manifest=self.fixture(Path(tmp));(payload/'app/main.py').write_text('changed')
    with self.assertRaises(RuntimeError):m.apply(target,payload,manifest)
    self.assertEqual((target/'app/main.py').read_text(),'old main')
+ def test_account_feature_variant_preserves_existing_data(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   target,payload,manifest=self.fixture(Path(tmp))
+   for name in m.ACCOUNT_PATCH:
+    p=payload/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text('new account feature')
+   manifest.write_text(json.dumps({name:hashlib.sha256((payload/name).read_bytes()).hexdigest() for name in m.ACCOUNT_PATCH}))
+   m.apply(target,payload,manifest)
+   self.assertTrue((target/'app/accounts.py').exists());self.assertEqual((target/'.runtime/data').read_text(),'keep data')
 if __name__=='__main__':unittest.main()
